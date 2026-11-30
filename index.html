@@ -709,6 +709,62 @@
     </div>
   </div>
 
+  <!-- ==================== TAFSIR MODAL (IBN KATHIR & AT-TABARI) ==================== -->
+  <div id="tafsir-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="tafsir-title">
+    <div id="tafsir-backdrop" class="absolute inset-0 bg-night-950/60 backdrop-blur-sm"></div>
+    <div class="relative w-full sm:max-w-2xl h-[90vh] sm:h-[85vh] flex flex-col bg-white dark:bg-night-900 rounded-t-3xl sm:rounded-2xl border border-parchment-200 dark:border-emerald-900 shadow-2xl overflow-hidden">
+
+      <div class="flex items-start justify-between gap-3 px-4 sm:px-5 pt-4 sm:pt-5 pb-3">
+        <div class="min-w-0">
+          <h2 id="tafsir-title" class="text-base sm:text-lg font-extrabold text-stone-800 dark:text-stone-100 truncate">Tafsir</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Commentaire en arabe du verset sélectionné</p>
+        </div>
+        <button id="btn-tafsir-close" type="button" aria-label="Fermer le tafsir" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-5 pb-3 flex flex-wrap items-center justify-between gap-2 border-b border-parchment-200 dark:border-emerald-950">
+        <div role="tablist" aria-label="Choix du tafsir" class="inline-flex rounded-xl bg-parchment-100 dark:bg-night-950 p-1 border border-parchment-200 dark:border-emerald-900">
+          <button type="button" role="tab" data-tafsir="ar-tafsir-ibn-kathir" class="tafsir-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+            Ibn Kathir <span class="font-arabic text-sm">ابن كثير</span>
+          </button>
+          <button type="button" role="tab" data-tafsir="ar-tafsir-al-tabari" class="tafsir-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+            At-Tabari <span class="font-arabic text-sm">الطبري</span>
+          </button>
+        </div>
+        <div class="inline-flex items-center gap-1" aria-label="Taille du texte">
+          <button id="btn-tafsir-smaller" type="button" aria-label="Réduire le texte" class="w-8 h-8 rounded-lg text-sm font-bold bg-parchment-100 hover:bg-parchment-200 dark:bg-night-950 dark:hover:bg-emerald-950 border border-parchment-200 dark:border-emerald-900 text-stone-700 dark:text-stone-200">A−</button>
+          <button id="btn-tafsir-larger" type="button" aria-label="Agrandir le texte" class="w-8 h-8 rounded-lg text-base font-bold bg-parchment-100 hover:bg-parchment-200 dark:bg-night-950 dark:hover:bg-emerald-950 border border-parchment-200 dark:border-emerald-900 text-stone-700 dark:text-stone-200">A+</button>
+        </div>
+      </div>
+
+      <div id="tafsir-body" class="flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-4">
+        <div id="tafsir-verse" class="quran-script text-2xl sm:text-3xl text-emeraldDeep-800 dark:text-emerald-300 p-3 rounded-xl bg-parchment-50 dark:bg-night-950 border border-parchment-200 dark:border-stone-800"></div>
+
+        <div id="tafsir-loading" class="hidden flex items-center gap-3 py-3">
+          <div class="w-5 h-5 border-2 border-emeraldDeep-700 border-t-transparent rounded-full animate-spin shrink-0"></div>
+          <span class="text-sm text-stone-600 dark:text-stone-300">Chargement du tafsir…</span>
+        </div>
+
+        <div id="tafsir-error" class="hidden space-y-3" role="alert">
+          <p id="tafsir-error-message" class="text-sm text-rose-800 dark:text-rose-300"></p>
+          <button id="btn-tafsir-retry" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emeraldDeep-800 hover:bg-emeraldDeep-700 text-white transition-colors">Réessayer</button>
+        </div>
+
+        <p id="tafsir-note" class="hidden text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-xl px-3 py-2"></p>
+
+        <div id="tafsir-text" dir="rtl" lang="ar" class="space-y-4 text-stone-900 dark:text-stone-100" style="font-family: 'Amiri', 'Scheherazade New', serif; line-height: 2.1; font-size: 1.35rem;"></div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t border-parchment-200 dark:border-emerald-950 flex items-center justify-between gap-3">
+        <button id="btn-tafsir-prev" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-100 hover:bg-parchment-200 dark:bg-night-950 dark:hover:bg-emerald-950 border border-parchment-200 dark:border-emerald-900 text-stone-700 dark:text-stone-200 disabled:opacity-40 transition-colors">Verset précédent</button>
+        <p class="hidden sm:block text-[11px] text-stone-500 dark:text-stone-400 text-center leading-snug">Source : Tafsir API (jsDelivr), données Tarteel QUL</p>
+        <button id="btn-tafsir-next" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-100 hover:bg-parchment-200 dark:bg-night-950 dark:hover:bg-emerald-950 border border-parchment-200 dark:border-emerald-900 text-stone-700 dark:text-stone-200 disabled:opacity-40 transition-colors">Verset suivant</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
   <nav aria-label="Navigation mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-night-900 border-t border-parchment-200 dark:border-emerald-950 grid grid-cols-3 h-14">
     <button data-tab="mushaf" class="mobile-tab flex flex-col items-center justify-center text-xs font-bold text-emeraldDeep-800 dark:text-emerald-300">
@@ -1323,6 +1379,9 @@
               <button data-action="recite-ai" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50 transition-colors">
                 🎙 Corriger IA
               </button>
+              <button data-action="tafsir" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-parchment-100 hover:bg-parchment-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition-colors">
+                📖 Tafsir
+              </button>
               <button data-action="memorize" class="px-2.5 py-1 rounded-lg text-xs font-bold ${
                 isMemorized
                   ? 'bg-emeraldDeep-800 text-white'
@@ -1416,6 +1475,11 @@
             renderMushaf();
             updateAudioUI();
             toggleAIRecording();
+          });
+
+          card.querySelector('[data-action="tafsir"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openTafsir(surah.number, v.a);
           });
 
           card.querySelector('[data-action="memorize"]').addEventListener('click', (e) => {
@@ -2959,6 +3023,228 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
+
+      // -----------------------------------------------------------------------
+      // 13b. TAFSIR EN ARABE (IBN KATHIR & AT-TABARI)
+      // -----------------------------------------------------------------------
+      const TAFSIR_BASE_URL = 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
+      const TAFSIR_SOURCES = ['ar-tafsir-ibn-kathir', 'ar-tafsir-al-tabari'];
+      const TAFSIR_MAX_LOOKBACK = 12; // un commentaire couvre souvent plusieurs versets
+      const tafsirCache = new Map(); // "slug/sourate/verset" -> texte brut ('' si vide)
+      const tafsirModal = document.getElementById('tafsir-modal');
+      const tafsirTextEl = document.getElementById('tafsir-text');
+      let tafsirCtx = { surah: 1, ayah: 1 };
+      let tafsirReqId = 0;
+      let tafsirOpener = null;
+
+      function getTafsirSource() {
+        return TAFSIR_SOURCES.includes(state.tafsirSource) ? state.tafsirSource : TAFSIR_SOURCES[0];
+      }
+
+      function getTafsirScale() {
+        const s = Number(state.tafsirScale);
+        return s >= 1 && s <= 2.2 ? s : 1.35;
+      }
+
+      function applyTafsirScale() {
+        tafsirTextEl.style.fontSize = `${getTafsirScale()}rem`;
+      }
+
+      function syncTafsirTabs() {
+        const active = getTafsirSource();
+        document.querySelectorAll('.tafsir-tab').forEach((btn) => {
+          const on = btn.dataset.tafsir === active;
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          btn.className = `tafsir-tab px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            on
+              ? 'bg-white dark:bg-emeraldDeep-800 text-emeraldDeep-800 dark:text-white shadow-sm'
+              : 'text-stone-600 dark:text-stone-400'
+          }`;
+        });
+      }
+
+      // Convertit le texte reçu (parfois du HTML) en paragraphes de texte brut, sans jamais injecter de HTML
+      function tafsirToParagraphs(raw) {
+        const prepared = String(raw || '')
+          .replace(/<\s*br\s*\/?>/gi, '\n')
+          .replace(/<\/(p|div|h[1-6]|li)>/gi, '\n');
+        const doc = new DOMParser().parseFromString(prepared, 'text/html');
+        doc.querySelectorAll('script, style').forEach((el) => el.remove());
+        return (doc.body.textContent || '')
+          .split(/\n+/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+      }
+
+      async function fetchTafsirAyah(slug, surah, ayah) {
+        const key = `${slug}/${surah}/${ayah}`;
+        if (tafsirCache.has(key)) return tafsirCache.get(key);
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          const resp = await fetch(`${TAFSIR_BASE_URL}${slug}/${surah}/${ayah}.json`, { signal: controller.signal });
+          if (resp.status === 404) {
+            tafsirCache.set(key, '');
+            return '';
+          }
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const text = typeof data === 'string' ? data : (data && (data.text || data.tafsir)) || '';
+          tafsirCache.set(key, String(text));
+          return String(text);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function setTafsirView(mode, message) {
+        document.getElementById('tafsir-loading').classList.toggle('hidden', mode !== 'loading');
+        document.getElementById('tafsir-error').classList.toggle('hidden', mode !== 'error');
+        if (mode === 'error') document.getElementById('tafsir-error-message').textContent = message || '';
+        if (mode !== 'ready') {
+          tafsirTextEl.innerHTML = '';
+          document.getElementById('tafsir-note').classList.add('hidden');
+        }
+      }
+
+      async function loadTafsir() {
+        const reqId = ++tafsirReqId;
+        const { surah, ayah } = tafsirCtx;
+        const slug = getTafsirSource();
+        setTafsirView('loading');
+        document.getElementById('tafsir-body').scrollTop = 0;
+
+        try {
+          let text = '';
+          let from = ayah;
+          for (let a = ayah; a >= 1 && ayah - a <= TAFSIR_MAX_LOOKBACK; a--) {
+            const t = await fetchTafsirAyah(slug, surah, a);
+            if (reqId !== tafsirReqId) return; // une autre demande a pris le relais
+            if (t.trim()) {
+              text = t;
+              from = a;
+              break;
+            }
+          }
+
+          if (!text) {
+            setTafsirView('error', "Aucun commentaire n'est disponible pour ce verset dans ce tafsir.");
+            document.getElementById('btn-tafsir-retry').classList.add('hidden');
+            return;
+          }
+
+          setTafsirView('ready');
+          const note = document.getElementById('tafsir-note');
+          if (from !== ayah) {
+            note.textContent = `Ce verset est commenté avec le verset ${surah}:${from}.`;
+            note.classList.remove('hidden');
+          } else {
+            note.classList.add('hidden');
+          }
+          tafsirToParagraphs(text).forEach((para) => {
+            const p = document.createElement('p');
+            p.textContent = para;
+            tafsirTextEl.appendChild(p);
+          });
+        } catch (err) {
+          if (reqId !== tafsirReqId) return;
+          document.getElementById('btn-tafsir-retry').classList.remove('hidden');
+          setTafsirView(
+            'error',
+            err && err.name === 'AbortError'
+              ? 'Le chargement a pris trop de temps. Vérifiez votre connexion, puis réessayez.'
+              : 'Impossible de charger le tafsir. Vérifiez votre connexion, puis réessayez.'
+          );
+        }
+      }
+
+      function renderTafsirHeader() {
+        const surah = getSurahObj(tafsirCtx.surah);
+        const verse = surah.verses.find((v) => v.a === tafsirCtx.ayah) || surah.verses[0];
+        document.getElementById('tafsir-title').textContent =
+          `Tafsir de ${surah.nameFr.split('—')[0].trim()} (${surah.number}:${verse.a})`;
+        document.getElementById('tafsir-verse').textContent = verse.ar;
+        const idx = surah.verses.indexOf(verse);
+        document.getElementById('btn-tafsir-prev').disabled = idx <= 0;
+        document.getElementById('btn-tafsir-next').disabled = idx >= surah.verses.length - 1;
+      }
+
+      function openTafsir(surahNum, ayahNum) {
+        tafsirOpener = document.activeElement;
+        tafsirCtx = { surah: surahNum, ayah: ayahNum };
+        syncTafsirTabs();
+        applyTafsirScale();
+        renderTafsirHeader();
+        tafsirModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        loadTafsir();
+        setTimeout(() => document.getElementById('btn-tafsir-close').focus(), 30);
+      }
+
+      function closeTafsir() {
+        tafsirReqId++; // annule le chargement en cours
+        tafsirModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (tafsirOpener && typeof tafsirOpener.focus === 'function') tafsirOpener.focus();
+        tafsirOpener = null;
+      }
+
+      function stepTafsirVerse(delta) {
+        const surah = getSurahObj(tafsirCtx.surah);
+        const idx = surah.verses.findIndex((v) => v.a === tafsirCtx.ayah);
+        const next = surah.verses[idx + delta];
+        if (!next) return;
+        tafsirCtx.ayah = next.a;
+        renderTafsirHeader();
+        loadTafsir();
+      }
+
+      document.getElementById('btn-tafsir-close').addEventListener('click', closeTafsir);
+      document.getElementById('tafsir-backdrop').addEventListener('click', closeTafsir);
+      document.getElementById('btn-tafsir-retry').addEventListener('click', loadTafsir);
+      document.getElementById('btn-tafsir-prev').addEventListener('click', () => stepTafsirVerse(-1));
+      document.getElementById('btn-tafsir-next').addEventListener('click', () => stepTafsirVerse(1));
+
+      document.querySelectorAll('.tafsir-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tafsirSource = btn.dataset.tafsir;
+          saveState();
+          syncTafsirTabs();
+          loadTafsir();
+        });
+      });
+
+      function changeTafsirScale(delta) {
+        state.tafsirScale = Math.max(1, Math.min(2.2, Math.round((getTafsirScale() + delta) * 100) / 100));
+        saveState();
+        applyTafsirScale();
+      }
+      document.getElementById('btn-tafsir-smaller').addEventListener('click', () => changeTafsirScale(-0.15));
+      document.getElementById('btn-tafsir-larger').addEventListener('click', () => changeTafsirScale(0.15));
+
+      document.addEventListener('keydown', (e) => {
+        if (tafsirModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          closeTafsir();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = Array.from(tafsirModal.querySelectorAll('button:not([disabled])')).filter(
+            (el) => el.offsetParent !== null
+          );
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
 
       // -----------------------------------------------------------------------
       // 14. INITIALIZATION
